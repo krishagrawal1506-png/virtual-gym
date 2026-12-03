@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - VIRTUAL GYM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">VIRTUAL<span>GYM</span></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#categories">Workouts</a></li>
+      <li><a href="index.html#programs">Programs</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="login.html" id="authLink" class="nav-btn">Login</a></li>
+    </ul>
+  </header>
+
+  <main class="auth-page">
+    <form id="loginForm" class="form-box" novalidate>
+      <h2>Welcome <span>Back</span></h2>
+
+      <label for="loginEmail">Email Address</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email">
+      <small class="error" id="loginEmailError"></small>
+
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password">
+      <small class="error" id="loginPasswordError"></small>
+
+      <label class="check-row">
+        <input type="checkbox" id="rememberMe"> Remember Me
+      </label>
+
+      <button type="submit" class="btn btn-red full">Login</button>
+      <p class="error" id="loginMsg"></p>
+
+      <p class="switch-text">New here? <a href="register.html">Create an account</a></p>
+
+      <p class="demo-note">Note: This is a basic demo for a college project. Local Storage authentication is NOT production-level secure authentication. Never use real passwords here.</p>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
