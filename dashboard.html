@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - VIRTUAL GYM</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGATION BAR ===== -->
+  <header class="navbar">
+    <a href="index.html" class="logo">VIRTUAL<span>GYM</span></a>
+    <button class="menu-btn" id="menuBtn">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#categories">Workouts</a></li>
+      <li><a href="index.html#programs">Programs</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="login.html" id="authLink" class="nav-btn">Login</a></li>
+    </ul>
+  </header>
+
+  <main class="dash">
+
+    <!-- ===== WELCOME ===== -->
+    <section class="welcome">
+      <h1>Welcome, <span id="userName">Athlete</span>!</h1>
+      <p id="todayText"></p>
+    </section>
+
+    <!-- ===== PROGRESS TRACKER ===== -->
+    <section class="panel">
+      <h2>Progress <span>Tracker</span></h2>
+      <div class="grid grid-2">
+        <div>
+          <p class="progress-label"><span id="dailyLabel">Daily Progress</span> <strong id="dailyPercent">0%</strong></p>
+          <div class="bar"><div class="bar-fill" id="dailyBar"></div></div>
+          <p class="small-text" id="dailyText"></p>
+        </div>
+        <div>
+          <p class="progress-label">Weekly Progress <strong id="weeklyPercent">0%</strong></p>
+          <div class="bar"><div class="bar-fill" id="weeklyBar"></div></div>
+          <p class="small-text" id="weeklyText"></p>
+        </div>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+      <button class="btn btn-outline btn-small" id="resetWeekBtn">Reset Week</button>
+    </section>
+
+    <!-- ===== ACTIVE SESSION ===== -->
+    <section class="panel session" id="sessionBox" hidden>
+      <h2>Active <span>Session</span></h2>
+      <p id="sessionName"></p>
+      <p class="timer" id="timerText">00:00</p>
+      <p id="sessionMsg" class="small-text"></p>
+    </section>
+
+    <!-- ===== DAILY WORKOUT PLANNER ===== -->
+    <section class="panel">
+      <h2>Daily Workout <span>Planner</span></h2>
+
+      <label for="daySelect">Select Day</label>
+      <select id="daySelect"></select>
+
+      <!-- Add / Edit workout form -->
+      <form id="workoutForm" class="inline-form" novalidate>
+        <input type="hidden" id="editId">
+        <div>
+          <label for="wName">Workout Name</label>
+          <input type="text" id="wName" placeholder="e.g. Push Ups">
+        </div>
+        <div>
+          <label for="wCategory">Category</label>
+          <select id="wCategory">
+            <option>Cardio</option>
+            <option>Yoga</option>
+            <option>Strength Training</option>
+            <option>Flexibility</option>
+          </select>
+        </div>
+        <div>
+          <label for="wDuration">Duration (min)</label>
+          <input type="number" id="wDuration" placeholder="20" min="1">
+        </div>
+        <div>
+          <label for="wDay">Day</label>
+          <select id="wDay"></select>
+        </div>
+        <div class="wide">
+          <label for="wDesc">Description</label>
+          <input type="text" id="wDesc" placeholder="Short description">
+        </div>
+        <small class="error wide" id="workoutError"></small>
+        <div class="wide btn-row">
+          <button type="submit" class="btn btn-red" id="saveBtn">Add Workout</button>
+          <button type="button" class="btn btn-outline" id="cancelEditBtn" hidden>Cancel Edit</button>
+        </div>
+      </form>
+
+      <!-- Exercise cards appear here -->
+      <div class="grid grid-3" id="workoutList"></div>
+    </section>
+
+    <!-- ===== BMI CALCULATOR ===== -->
+    <section class="panel">
+      <h2>BMI <span>Calculator</span></h2>
+      <form id="bmiForm" class="inline-form" novalidate>
+        <div>
+          <label for="weight">Weight (kg)</label>
+          <input type="number" id="weight" placeholder="e.g. 65">
+        </div>
+        <div>
+          <label for="height">Height (cm)</label>
+          <input type="number" id="height" placeholder="e.g. 170">
+        </div>
+        <div class="wide">
+          <button type="submit" class="btn btn-red">Calculate BMI</button>
+        </div>
+      </form>
+      <p class="bmi-result" id="bmiResult"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="copy">&copy; <span id="year"></span> Virtual Gym. College Project.</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
